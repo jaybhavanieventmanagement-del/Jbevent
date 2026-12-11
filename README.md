@@ -57,3 +57,11 @@ The admin page uploads files directly from the browser using a short-lived serve
 ## JB Event category and album gallery
 
 The admin dashboard now supports creating event categories (for example Birthday, Wedding, Engagement) and uploading each photo/video into a named album within a category. The public homepage displays category cards, album filtering, and photo/video filters. Category records are stored in the MongoDB `categories` collection; media records are stored in `media` with `category` and `album` fields. Existing media records without an album are shown under `General`.
+
+
+## UI update
+- Homepage now uses visual celebration thumbnails instead of a text-heavy category list.
+- Clicking Birthday, Wedding, etc. opens a dedicated celebration album page.
+- Album media is presented as horizontal photo/video rows grouped by album.
+- Every media card has a WhatsApp enquiry icon that links to that exact item URL. The item page includes Open Graph metadata so WhatsApp-compatible link previews can show the item preview.
+- The interface uses a warm celebration palette, floral details, subtle fireworks/sparkles, rounded editorial cards and responsive mobile layouts.
