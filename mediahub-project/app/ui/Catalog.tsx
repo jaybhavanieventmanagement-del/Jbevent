@@ -15,9 +15,9 @@ export default function Catalog({items,categories}:{items:MediaItem[],categories
       {["All",...categories].map(c=><button key={c} className={`btn ${cat===c?"btn-primary":"btn-secondary"}`} style={{padding:"9px 14px",minHeight:38}} onClick={()=>setCat(c)}>{c}</button>)}
     </div>
     <div style={{display:"flex",gap:8,marginBottom:24}}>
-      {["All","image","video","document"].map(k=><button key={k} className={`btn ${kind===k?"btn-primary":"btn-secondary"}`} style={{padding:"8px 13px",minHeight:36}} onClick={()=>setKind(k)}>{k==="All"?"All media":k[0].toUpperCase()+k.slice(1)+"s"}</button>)}
+      {["All","image","video"].map(k=><button key={k} className={`btn ${kind===k?"btn-primary":"btn-secondary"}`} style={{padding:"8px 13px",minHeight:36}} onClick={()=>setKind(k)}>{k==="All"?"All media":k[0].toUpperCase()+k.slice(1)+"s"}</button>)}
     </div>
-    {filtered.length===0?<div className="card" style={{padding:35,textAlign:"center"}}><h3>No catalog items yet</h3><p className="muted">The administrator can add photos, videos and documents from the Admin page.</p></div>:
+    {filtered.length===0?<div className="card" style={{padding:35,textAlign:"center"}}><h3>No catalog items yet</h3><p className="muted">New equipment photos and demonstration videos will appear here.</p></div>:
       <div className="grid-cards">{filtered.map(item=><Link href={`/item/${item._id}`} className="card" key={item._id}>
         {item.kind==="video"?<div style={{position:"relative"}}><img className="thumb" src={item.thumbnail||`https://res.cloudinary.com/demo/video/upload/so_0/${item.publicId}.jpg`} alt={item.title} loading="lazy"/><span className="pill" style={{position:"absolute",left:12,bottom:12}}>▶ VIDEO</span></div>:
         item.kind==="image"?<img className="thumb" src={item.thumbnail||item.url} alt={item.title} loading="lazy"/>:

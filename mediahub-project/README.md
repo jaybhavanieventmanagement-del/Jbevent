@@ -1,54 +1,54 @@
-# MediaHub — Event Equipment Catalog
+# JB Event — Event Equipment & Stage Solutions
 
-A starter catalog website for event-management equipment such as DJ fog machines, low-lying fog machines, haze machines and stage effects.
+A responsive public catalogue for JB Event. Visitors can browse equipment categories, view photos, watch demonstration videos and contact the business through WhatsApp. Product prices are not displayed.
 
-## Included
-- Responsive catalog with search, category filters and media-type filters.
-- Admin upload page with Cloudinary signed uploads.
-- MongoDB metadata storage.
-- Video playback, image viewing and download link.
-- WhatsApp enquiry link with item name, category and public item URL.
-- Per-item Open Graph metadata so WhatsApp can attempt to show a link preview.
+## Public and admin pages
+- Public catalogue: `/`
+- Private admin page: `/admin` (requires the `ADMIN_KEY`)
+- The public navigation does not display an admin link.
+- The admin page shows its management tools only after the admin key is verified.
+- Upload and delete API routes independently verify the admin key.
+
+## Features
+- Responsive catalogue with search and category/media filters.
+- Admin uploads for photos and videos using signed Cloudinary uploads.
+- MongoDB stores catalogue metadata.
+- Individual item pages with photo/video viewing.
+- WhatsApp enquiry links with item name, category and item URL.
 - No product price field or price display.
-
-## Important limits
-This is a starter project, not unlimited free hosting. Vercel Hobby, MongoDB Atlas and Cloudinary have plan limits and acceptable-use rules. Large collections and frequent video streaming may require a paid storage/transfer plan. A normal Cloudinary video URL may play progressively; reliable adaptive HLS streaming and broad codec/quality support may require additional configuration or a streaming service. Do not promise instant playback on every network.
 
 ## Requirements
 - Node.js 20+
 - MongoDB Atlas database
 - Cloudinary account
-- Vercel account (for deployment)
+- Vercel account
 
 ## Run locally
-1. Extract the ZIP.
-2. Open the folder in VS Code.
-3. Run `npm install`.
-4. Copy `.env.example` to `.env.local`.
-5. Fill in MongoDB, Cloudinary, admin key and WhatsApp number.
-6. Run `npm run dev`.
-7. Open `http://localhost:3000`.
+1. Open this folder (the folder containing `package.json`) in VS Code.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env.local`.
+4. Fill in MongoDB, Cloudinary, admin key and WhatsApp number.
+5. Run `npm run dev`.
+6. Open `http://localhost:3000`.
 
 ## Environment variables
-See `.env.example`. `ADMIN_KEY` is a secret. Never put it in a `NEXT_PUBLIC_` variable, GitHub repository, or share it with visitors.
-
-`NEXT_PUBLIC_WHATSAPP_NUMBER` must be digits only, including country code, e.g. `91XXXXXXXXXX`.
-Set `NEXT_PUBLIC_SITE_URL` to your deployed public URL (without trailing slash) before using WhatsApp links and previews.
-
-## Cloudinary notes
-The admin page uploads files directly from the browser using a short-lived server-generated signature, so the Cloudinary API secret is never sent to the browser. Cloudinary's upload plan/file-size limits still apply. The starter currently handles photos and videos. The document option is shown as a placeholder and needs a raw-file upload implementation before use.
+- `MONGODB_URI`: MongoDB Atlas connection string.
+- `MONGODB_DB`: database name (default `mediahub`).
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: Cloudinary credentials.
+- `ADMIN_KEY`: long random secret; never expose it as a `NEXT_PUBLIC_` variable or commit it to GitHub.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER`: digits only, including country code (India example: `91XXXXXXXXXX`).
+- `NEXT_PUBLIC_SITE_URL`: deployed public URL without trailing slash.
 
 ## Deploy to Vercel
-1. Push this project to a private GitHub repository.
-2. Import it into Vercel.
-3. Add every variable from `.env.example` in Vercel Project Settings → Environment Variables.
-4. Set `NEXT_PUBLIC_SITE_URL` to your Vercel URL or custom domain.
-5. Deploy.
-6. Open `/admin`, enter the `ADMIN_KEY`, and upload your first media item.
+1. Import the GitHub repository or connect the existing project.
+2. Set the Root Directory to the folder containing this `package.json` (in the provided archive, `mediahub-project`).
+3. Framework Preset: Next.js.
+4. Build Command: `npm run build`.
+5. Output Directory: leave as the Next.js default.
+6. Add all required environment variables in Vercel Project Settings → Environment Variables.
+7. Deploy and check `/` and `/admin`.
 
-## Security before public launch
-- Use a long random `ADMIN_KEY`.
-- Keep the MongoDB user restricted to the required database.
-- Restrict Cloudinary upload presets/settings and set upload size limits.
-- Add rate limiting, admin sessions, audit logs and stronger role-based authentication before using this for sensitive/private media.
-- This starter is a public catalog: uploaded items are visible to visitors. Do not upload private or copyrighted content unless you have permission.
+## Security notes
+The `/admin` page is a separate private management route. API endpoints also check `ADMIN_KEY`; hiding the admin link alone is not treated as security. The current admin key is kept in the browser session storage after successful verification and sent only in requests to this site's protected API. Use HTTPS and a strong random key, and rotate it if it has ever been shared. For higher-security production use, replace the shared-key flow with a proper identity-provider session and add rate limiting/audit logging.
+
+Cloudinary and hosting plans have upload, storage and bandwidth limits. Only upload media you have permission to publish.

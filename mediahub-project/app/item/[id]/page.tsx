@@ -11,9 +11,9 @@ async function getItem(id:string) {
 }
 export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{
   const {id}=await params; const x=await getItem(id);
-  if(!x) return {title:"Catalog item | MediaHub"};
+  if(!x) return {title:"Catalog item | JB Event"};
   const image=x.thumbnail|| (x.kind==="image"?x.url:undefined);
-  return {title:`${x.title} | MediaHub`,description:x.description||`View ${x.title} in the MediaHub catalog.`,openGraph:{title:x.title,description:x.description||"View this item in MediaHub.",images:image?[{url:image}]:[],type:"website"}};
+  return {title:`${x.title} | JB Event`,description:x.description||`View ${x.title} in the JB Event catalog.`,openGraph:{title:x.title,description:x.description||"View this item in the JB Event catalogue.",images:image?[{url:image}]:[],type:"website"}};
 }
 export default async function ItemPage({params}:{params:Promise<{id:string}>}){
   const {id}=await params; const item=await getItem(id); if(!item) notFound();
@@ -29,7 +29,6 @@ export default async function ItemPage({params}:{params:Promise<{id:string}>}){
        item.kind==="image"?<img src={item.url} alt={item.title} style={{width:"100%",maxHeight:700,objectFit:"contain",background:"#070a12",borderRadius:13}}/>:
        <a className="btn btn-secondary" href={item.url} target="_blank" rel="noreferrer">Open document</a>}
       <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:20}}>
-        <a className="btn btn-primary" href={item.url} download target="_blank" rel="noreferrer">↓ Download</a>
         <a className="btn btn-whatsapp" href={wa} target="_blank" rel="noreferrer">WhatsApp enquiry</a>
       </div>
     </div>
